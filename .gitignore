@@ -1,0 +1,9 @@
+# build artifacts
+build/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+*.o
+*.a
+*.elf
+*.bin
