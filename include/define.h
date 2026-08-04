@@ -51,7 +51,7 @@
  ****************************************************************************/
 
 #define ECAT_CYCLE_TIME_US   1000  // 1ms cyclic loop
-#define TELEMETRY_INTERVAL  1000  // Print telemetry every 1000 cycles (1 sec)
+#define TELEMETRY_INTERVAL  500  // Print telemetry every 500 cycles (0.5 sec)
 #define TOGGLE_INTERVAL     500   // Toggle output bit every 500 cycles (500ms)
 
 #endif // DEFINE_H

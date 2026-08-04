@@ -3,11 +3,7 @@
 #include <iomanip>
 
 EthercatManager::EthercatManager() 
-    : m_master(nullptr), m_domain(nullptr),
-      m_slave_ek1100(nullptr), m_slave_el5101(nullptr), m_slave_el5072(nullptr),
-      m_slave_el2008(nullptr), m_slave_el3008(nullptr), m_slave_el3356(nullptr),
-      m_pdo_encoder(nullptr), m_pdo_lvdt(nullptr), m_pdo_dig_out(nullptr),
-      m_pdo_ana_in(nullptr), m_pdo_strain(nullptr), m_running(false) {
+    : m_master(nullptr), m_domain(nullptr),m_slave_ek1100(nullptr), m_slave_el5101(nullptr), m_slave_el5072(nullptr), m_slave_el2008(nullptr), m_slave_el3008(nullptr), m_slave_el3356(nullptr), m_pdo_encoder(nullptr), m_pdo_lvdt(nullptr), m_pdo_dig_out(nullptr), m_pdo_ana_in(nullptr), m_pdo_strain(nullptr), m_running(false) {
     m_data = {};
 }
 
@@ -43,8 +39,8 @@ bool EthercatManager::init() {
     m_slave_el3008 = Espec_slave_config(m_master, 0, 4, VENDOR_BECKHOFF, PRODUCT_EL3008);
     m_slave_el3356 = Espec_slave_config(m_master, 0, 5, VENDOR_BECKHOFF, PRODUCT_EL3356);
 
-    if (!m_slave_ek1100 || !m_slave_el5101 || !m_slave_el5072 || 
-        !m_slave_el2008 || !m_slave_el3008 || !m_slave_el3356) {
+    if (!m_slave_ek1100 || !m_slave_el5101 || !m_slave_el5072 || !m_slave_el2008 || !m_slave_el3008 || !m_slave_el3356)
+    {
         std::cerr << "[Firmware_Error] One or more slave configurations failed.\n";
         release();
         return false;

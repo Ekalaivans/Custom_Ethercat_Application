@@ -1,15 +1,3 @@
-/*****************************************************************************
- *
- * ERL Spectra EtherCAT Complete Library Interface (espec_ethercat.h)
- * Company: ERL Spectra
- * API Prefix: Espec_
- *
- * A comprehensive, production-grade C API wrapper around IgH EtherCAT Master
- * (ecrt.h) providing complete coverage of Master, Domain, Slave, DC Sync, 
- * Cyclic Process Data, CoE SDOs, SoE IDNs, and Emergency Handling.
- *
- ****************************************************************************/
-
 #ifndef ESPEC_ETHERCAT_H
 #define ESPEC_ETHERCAT_H
 
@@ -189,11 +177,7 @@ void Espec_master_sync_slave_clocks(Espec_Master_t master);
  * @param product_code Product code of the slave device.
  * @return Espec_Slave_t handle or NULL on failure.
  */
-Espec_Slave_t Espec_slave_config(Espec_Master_t master, 
-                                 uint16_t alias, 
-                                 uint16_t position, 
-                                 uint32_t vendor_id, 
-                                 uint32_t product_code);
+Espec_Slave_t Espec_slave_config(Espec_Master_t master, uint16_t alias, uint16_t position,uint32_t vendor_idi, uint32_t product_code);
 
 /**
  * @brief Configures Sync Manager watchdog parameters.
@@ -201,9 +185,7 @@ Espec_Slave_t Espec_slave_config(Espec_Master_t master,
  * @param watchdog_divider Watchdog divider.
  * @param watchdog_intervals Watchdog intervals.
  */
-int Espec_slave_config_watchdog(Espec_Slave_t slave, 
-                                uint16_t watchdog_divider, 
-                                uint16_t watchdog_intervals);
+int Espec_slave_config_watchdog(Espec_Slave_t slave, uint16_t watchdog_divider,uint16_t watchdog_intervals);
 
 /**
  * @brief Configures Distributed Clocks (DC) for precision synchronization (drives).
@@ -215,12 +197,7 @@ int Espec_slave_config_watchdog(Espec_Slave_t slave,
  * @param sync1_shift SYNC1 shift time in nanoseconds.
  * @return 0 on success, negative error code on failure.
  */
-int Espec_slave_config_dc(Espec_Slave_t slave, 
-                         uint16_t assign_activate, 
-                         uint32_t sync0_cycle, 
-                         int32_t sync0_shift,
-                         uint32_t sync1_cycle,
-                         int32_t sync1_shift);
+int Espec_slave_config_dc(Espec_Slave_t slave, uint16_t assign_activate, uint32_t sync0_cycle,int32_t sync0_shift,uint32_t sync1_cycle,int32_t sync1_shift);
 
 /**
  * @brief Registers a PDO entry into the domain and assigns memory offset.
@@ -230,10 +207,7 @@ int Espec_slave_config_dc(Espec_Slave_t slave,
  * @param bit_length Data bit length (e.g. 1, 8, 16, 32).
  * @return Espec_PDO_t handle or NULL on failure.
  */
-Espec_PDO_t Espec_slave_register_pdo(Espec_Slave_t slave, 
-                                     uint16_t index, 
-                                     uint8_t subindex, 
-                                     uint8_t bit_length);
+Espec_PDO_t Espec_slave_register_pdo(Espec_Slave_t slave,  uint16_t index, uint8_t subindex, uint8_t bit_length);
 
 /**
  * @brief Adds a startup SDO configuration parameter (written during PREOP->SAFEOP).
@@ -244,11 +218,7 @@ Espec_PDO_t Espec_slave_register_pdo(Espec_Slave_t slave,
  * @param size Parameter size in bytes (1, 2, 4...).
  * @return 0 on success, negative error code on failure.
  */
-int Espec_slave_config_sdo(Espec_Slave_t slave, 
-                           uint16_t index, 
-                           uint8_t subindex, 
-                           const void *data, 
-                           size_t size);
+int Espec_slave_config_sdo(Espec_Slave_t slave, uint16_t index, uint8_t subindex, const void *data, size_t size);
 
 /**
  * @brief Helper functions for 8, 16, 32-bit startup SDOs.
